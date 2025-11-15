@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ポスト詳細 | 安全メモ</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/">安全メモ</a>
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" aria-current="page" href="/create"
+              >新規作成</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-9">
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <h2 class="card-title text-center mb-4" id="title"></h2>
+              <p id="author" class="text-muted small mb-3"></p>
+              <hr class="my-3">
+              <% if (warning.length > 0) { %>
+              <div class="alert alert-warning"><%= warning %></div>
+              <% } %>
+              <article id="content" class="card-text"></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.addEventListener("load", async () => {
+        const postId = location.pathname.split("/").filter(v=>v).at(-1);
+        const post = await (
+          await fetch(`/api/post/${postId}`, { credentials: "include" })
+        ).json();
+        document.getElementById('title').textContent = post.title;
+        document.getElementById('author').textContent = `投稿者: ${post.author}`;
+        document.getElementById('content').textContent = post.content;
+      });
+    </script>
+  </body>
+</html>

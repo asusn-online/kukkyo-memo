@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>新規登録 | 安全メモ</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-light">
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-9">
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <h2 class="card-title text-center mb-4">新規登録</h2>
+              <% if (warning.length > 0) { %>
+              <div class="alert alert-warning"><%= warning %></div>
+              <% } %>
+              <form action="/register" method="POST">
+                <div class="mb-3">
+                  <label for="username" class="form-label">ユーザー名</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="username"
+                    name="username"
+                    required
+                  />
+                </div>
+                <div class="mb-3">
+                  <label for="password" class="form-label">パスワード</label>
+                  <input
+                    type="password"
+                    class="form-control"
+                    id="password"
+                    name="password"
+                    required
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary w-100">
+                  登録
+                </button>
+              </form>
+              <hr />
+              <p class="text-center">
+                <a href="/login"
+                  >すでにアカウントをお持ちですか？ ログインはこちら</a
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

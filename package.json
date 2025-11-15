@@ -1,0 +1,16 @@
+{
+  "name": "xss_cooking",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/flash": "^6.0.3",
+    "@fastify/formbody": "^8.0.2",
+    "@fastify/session": "^11.1.0",
+    "@fastify/view": "^11.1.0",
+    "ejs": "^3.1.10",
+    "fastify": "^5.4.0"
+  }
+}
